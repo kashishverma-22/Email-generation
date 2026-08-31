@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTML Email Generator</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="page-header">
+        <h1>HTML Email Generator</h1>
+        <p>Enter your details and generate a ready-to-use HTML email.</p>
+      </div>
+
+      <div class="generator">
+        <!-- FORM -->
+        <div class="form-box">
+          <h2>Enter Details</h2>
+
+          <form id="emailForm">
+            <div class="input-group">
+              <label>Full Name</label>
+              <input
+                type="text"
+                id="name"
+                placeholder="Enter full name"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label>Email Address</label>
+              <input
+                type="email"
+                id="email"
+                placeholder="Enter email"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label>Phone Number</label>
+              <input
+                type="text"
+                id="phone"
+                placeholder="Enter phone number"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label>Company Name</label>
+              <input
+                type="text"
+                id="company"
+                placeholder="Enter company name"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label>Service</label>
+              <select id="service" required>
+                <option value="">Select Service</option>
+                <option value="Website Designing">Website Designing</option>
+                <option value="Digital Marketing">Digital Marketing</option>
+                <option value="SEO">SEO</option>
+                <option value="GST Registration">GST Registration</option>
+                <option value="ISO Certification">ISO Certification</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label>Message</label>
+              <textarea
+                id="message"
+                rows="5"
+                placeholder="Enter your message"
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="generate-btn">Generate Email</button>
+          </form>
+        </div>
+
+        <!-- PREVIEW -->
+        <div class="preview-box">
+          <div class="preview-header">
+            <h2>Email Preview</h2>
+
+            <button id="copyBtn" class="copy-btn">Copy HTML</button>
+          </div>
+
+          <div id="emailPreview" class="email-preview">
+            <div class="empty-preview">
+              <span>✉</span>
+              <p>Your generated email will appear here.</p>
+            </div>
+          </div>
+
+          <textarea
+            id="htmlCode"
+            class="html-code"
+            readonly
+            placeholder="Generated HTML code will appear here..."
+          ></textarea>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
