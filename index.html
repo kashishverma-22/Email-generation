@@ -2,115 +2,221 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>HTML Email Generator</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css"
+    />
+
+    <!-- =====================================
+         YOUR CSS
+    ====================================== -->
 
     <link rel="stylesheet" href="css/style.css" />
   </head>
+
   <body>
+
+
     <div class="container">
+      <!-- =====================================
+             PAGE HEADER
+        ====================================== -->
+
       <div class="page-header">
         <h1>HTML Email Generator</h1>
-        <p>Enter your details and generate a ready-to-use HTML email.</p>
+
+        <p>
+          Enter your details, preview your email and get ready-to-use HTML code.
+        </p>
       </div>
 
+      <!-- =====================================
+             GENERATOR
+        ====================================== -->
+
       <div class="generator">
-        <!-- FORM -->
+        <!-- =================================
+                 FORM BOX
+            ================================== -->
+
         <div class="form-box">
           <h2>Enter Details</h2>
 
           <form id="emailForm">
+            <!-- NAME -->
+
             <div class="input-group">
-              <label>Full Name</label>
+              <label for="name"> Full Name </label>
+
               <input
                 type="text"
                 id="name"
+                name="name"
                 placeholder="Enter full name"
+                autocomplete="name"
                 required
               />
             </div>
 
+            <!-- EMAIL -->
+
             <div class="input-group">
-              <label>Email Address</label>
+              <label for="email"> Email Address </label>
+
               <input
                 type="email"
                 id="email"
-                placeholder="Enter email"
+                name="email"
+                placeholder="Enter email address"
+                autocomplete="email"
                 required
               />
             </div>
 
+            <!-- PHONE -->
+
             <div class="input-group">
-              <label>Phone Number</label>
+              <label for="phone"> Phone Number </label>
+
               <input
-                type="text"
+                type="tel"
                 id="phone"
+                name="phone"
                 placeholder="Enter phone number"
+                autocomplete="tel"
                 required
               />
             </div>
 
+            <!-- COMPANY -->
+
             <div class="input-group">
-              <label>Company Name</label>
+              <label for="company"> Company Name </label>
+
               <input
                 type="text"
                 id="company"
+                name="company"
                 placeholder="Enter company name"
+                autocomplete="organization"
                 required
               />
             </div>
 
+            <!-- SERVICE -->
+
             <div class="input-group">
-              <label>Service</label>
-              <select id="service" required>
+              <label for="service"> Service </label>
+
+              <select id="service" name="service" required>
                 <option value="">Select Service</option>
+
                 <option value="Website Designing">Website Designing</option>
+
                 <option value="Digital Marketing">Digital Marketing</option>
+
                 <option value="SEO">SEO</option>
+
                 <option value="GST Registration">GST Registration</option>
+
                 <option value="ISO Certification">ISO Certification</option>
+
+                <option value="Company Registration">
+                  Company Registration
+                </option>
+
+                <option value="Tax Filing">Tax Filing</option>
+
                 <option value="Other">Other</option>
               </select>
             </div>
 
+            <!-- MESSAGE -->
+
             <div class="input-group">
-              <label>Message</label>
+              <label for="message"> Message </label>
+
               <textarea
                 id="message"
+                name="message"
                 rows="5"
                 placeholder="Enter your message"
                 required
               ></textarea>
             </div>
 
+            <!-- GENERATE -->
+
             <button type="submit" class="generate-btn">Generate Email</button>
           </form>
         </div>
 
-        <!-- PREVIEW -->
-        <div class="preview-box">
-          <div class="preview-header">
-            <h2>Email Preview</h2>
+        <!-- =================================
+                 PREVIEW BOX
+            ================================== -->
 
-            <button id="copyBtn" class="copy-btn">Copy HTML</button>
+        <div class="preview-box">
+          <div class="box-header">
+            <h2>Email Preview</h2>
           </div>
 
           <div id="emailPreview" class="email-preview">
+            <!-- EMPTY PREVIEW -->
+
             <div class="empty-preview">
-              <span>✉</span>
-              <p>Your generated email will appear here.</p>
+              <div class="preview-icon">✉</div>
+
+              <p>
+                Fill the form and click
+                <strong> Generate Email </strong>
+              </p>
             </div>
           </div>
+        </div>
 
-          <textarea
-            id="htmlCode"
-            class="html-code"
-            readonly
-            placeholder="Generated HTML code will appear here..."
-          ></textarea>
+        <!-- =================================
+                 HTML CODE BOX
+            ================================== -->
+
+        <div class="code-box">
+          <div class="box-header">
+            <h2>HTML Code</h2>
+
+            <button type="button" id="copyBtn" class="copy-btn">
+              Copy Code
+            </button>
+          </div>
+
+          <!-- CODE CONTAINER -->
+
+          <div class="code-container">
+            <pre><code
+                        id="htmlCode"
+                        class="language-markup"
+                    >Your generated HTML code will appear here...</code></pre>
+          </div>
         </div>
       </div>
     </div>
+
+    <!-- =====================================
+         PRISM JS
+    ====================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+
+    <!-- HTML / MARKUP LANGUAGE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-markup.min.js"></script>
+
+    <!-- =====================================
+         YOUR JAVASCRIPT
+    ====================================== -->
 
     <script src="js/script.js"></script>
   </body>
